@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./styles/global.css";
 import { CallConfirmationModal } from "./components/CallConfirmationModal";
 import { ContactInfoPage, ContactNumber } from "./components/ContactInfoPage";
@@ -88,6 +88,13 @@ const resources: Resource[] = [
     website: "https://dasa.fiu.edu/all-departments/wellness-recreation/",
     phone: "305-348-2797"
   }
+];
+
+const guidedOptions: { label: string; type: Resource["type"] }[] = [
+  { label: "My mental or emotional health", type: "Mental health" },
+  { label: "A physical health concern", type: "Physical health" },
+  { label: "Something happened and I need support", type: "Safety & support" },
+  { label: "Building healthier habits", type: "Wellbeing" }
 ];
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
@@ -274,6 +281,29 @@ function App() {
     [search, filter]
   );
 
+  useEffect(() => {
+    if (!guide) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGuide(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [guide]);
+
+  const openGuide = () => {
+    setGuide(true);
+    setMenu(false);
+  };
+
+  const selectNeed = (type: Resource["type"]) => {
+    setFilter(type);
+    setGuide(false);
+    setPage("resources");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const openResource = (resource: Resource) => {
     setSelected(resource);
     setPage("detail");
@@ -323,7 +353,7 @@ function App() {
           <button className={page === "home" ? "active" : ""} onClick={() => { setPage("home"); setMenu(false); }}>Home</button>
           <button className={page === "resources" ? "active" : ""} onClick={() => { setPage("resources"); setMenu(false); }}>Find care</button>
           <button className={page === "contact" ? "active" : ""} onClick={() => { setPage("contact"); setMenu(false); }}>Contact numbers</button>
-          <button disabled title="Coming in next release" onClick={() => alert('Guided discovery is coming soon! For now, try browsing by category or using search.')}>Not sure where to start? (coming soon)</button>
+          <button onClick={openGuide}>Not sure where to start?</button>
         </nav>
         <div className="header-actions">
           <button className="icon-button" aria-label="Search" onClick={() => setPage("resources")}><Icon name="search" /></button>
@@ -345,14 +375,8 @@ function App() {
               </p>
               <div className="hero-actions">
                 <Button icon="arrow" onClick={() => setPage("resources")}>Find a resource</Button>
-                <button 
-                  className="btn btn-secondary"
-                  disabled
-                  title="Coming in next release"
-                  onClick={() => alert('Guided discovery is coming soon! For now, try browsing by category or using search.')}
-                  style={{ opacity: 0.7, cursor: 'not-allowed' }}
-                >
-                  Help me choose (coming soon)
+                <button className="btn btn-secondary" onClick={openGuide}>
+                  Help me choose
                 </button>
               </div>
               <div className="trust-row">
@@ -408,6 +432,23 @@ function App() {
               {resources.slice(0, 3).map((r) => (
                 <ResourceCard key={r.id} resource={r} onOpen={() => openResource(r)} />
               ))}
+            </div>
+          </section>
+
+          <section className="guided">
+            <div className="guided-art" aria-hidden="true">
+              <div className="orbit orbit-a" />
+              <div className="orbit orbit-b" />
+              <div className="guided-icon"><Icon name="spark" size={38} /></div>
+            </div>
+            <div>
+              <span className="section-label">A LITTLE GUIDANCE</span>
+              <h2>Not sure where to start?</h2>
+              <p>
+                Choose what feels most important right now. We’ll point you toward
+                resources that may be a good fit. Your answers aren’t saved.
+              </p>
+              <Button icon="arrow" onClick={openGuide}>Help me find support</Button>
             </div>
           </section>
         </main>
@@ -499,6 +540,44 @@ function App() {
           onCall={handleCallClick}
           onBack={() => setPage("home")}
         />
+      )}
+
+      {guide && (
+        <div
+          className="modal-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setGuide(false);
+          }}
+        >
+          <section
+            className="guide-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="guide-title"
+          >
+            <button
+              className="modal-close"
+              onClick={() => setGuide(false)}
+              aria-label="Close guided discovery"
+              autoFocus
+            >
+              <Icon name="x" />
+            </button>
+            <span className="kicker"><Icon name="spark" size={16} /> Let’s find a good starting point</span>
+            <h2 id="guide-title">What feels most important right now?</h2>
+            <p>Choose the option that comes closest. There’s no wrong answer.</p>
+            <div className="guide-options">
+              {guidedOptions.map((option, index) => (
+                <button key={option.type} onClick={() => selectNeed(option.type)}>
+                  <span>{String.fromCharCode(65 + index)}</span>
+                  {option.label}
+                  <Icon name="chevron" />
+                </button>
+              ))}
+            </div>
+            <small><Icon name="shield" size={15} /> Your answers are private and aren’t saved.</small>
+          </section>
+        </div>
       )}
 
       <CallConfirmationModal
