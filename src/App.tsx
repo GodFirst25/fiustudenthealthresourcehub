@@ -1,94 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { matchPath, useLocation, useNavigate } from "react-router-dom";
 import "./styles/global.css";
+import { AdminPage } from "./components/AdminPage";
 import { CallConfirmationModal } from "./components/CallConfirmationModal";
 import { ContactInfoPage, ContactNumber } from "./components/ContactInfoPage";
+import { FacultyPage } from "./components/FacultyPage";
+import type { IconName, Resource } from "./types/resource";
+import resourceSeedData from "../data/resources.seed.json";
 
-type IconName =
-  | "arrow"
-  | "calendar"
-  | "chat"
-  | "chevron"
-  | "clock"
-  | "heart"
-  | "location"
-  | "menu"
-  | "phone"
-  | "search"
-  | "shield"
-  | "spark"
-  | "user"
-  | "x";
-
-type Page = "home" | "resources" | "detail" | "contact";
-
-type Resource = {
-  id: number;
-  title: string;
-  type: "Mental health" | "Physical health" | "Safety & support" | "Wellbeing";
-  blurb: string;
-  location: string;
-  availability: string;
-  icon: IconName;
-  tint: "lavender" | "mint" | "peach" | "blue";
-  services: string[];
-  website: string;
-  phone: string;
-};
-
-const resources: Resource[] = [
-  {
-    id: 1,
-    title: "Counseling & Psychological Services",
-    type: "Mental health",
-    blurb: "Confidential counseling, groups, and support for your emotional wellbeing.",
-    location: "MMC & BBC",
-    availability: "Open today",
-    icon: "chat",
-    tint: "lavender",
-    services: ["Individual counseling", "Crisis support", "Group sessions"],
-    website: "https://counseling.fiu.edu/",
-    phone: "305-348-2277"
-  },
-  {
-    id: 2,
-    title: "Student Health Clinics",
-    type: "Physical health",
-    blurb: "Primary care, immunizations, lab services, and same-day sick visits.",
-    location: "MMC & BBC",
-    availability: "Open today",
-    icon: "heart",
-    tint: "mint",
-    services: ["General checkups", "Immunizations", "Lab services"],
-    website: "https://dasa.fiu.edu/all-departments/student-health/",
-    phone: "305-348-2401"
-  },
-  {
-    id: 3,
-    title: "Victim Empowerment Program",
-    type: "Safety & support",
-    blurb: "Free, confidential support and advocacy available 24 hours a day.",
-    location: "Virtual & on campus",
-    availability: "24/7 support",
-    icon: "shield",
-    tint: "peach",
-    services: ["Advocacy", "Safety planning", "Crisis response"],
-    website: "https://dasa.fiu.edu/all-departments/victim-empowerment/",
-    phone: "305-348-3050"
-  },
-  {
-    id: 4,
-    title: "Healthy Living Program",
-    type: "Wellbeing",
-    blurb: "Nutrition, sleep, movement, and stress-management coaching for students.",
-    location: "Student Wellness Center",
-    availability: "Weekdays",
-    icon: "spark",
-    tint: "blue",
-    services: ["Wellness coaching", "Nutrition planning", "Sleep support"],
-    website: "https://dasa.fiu.edu/all-departments/wellness-recreation/",
-    phone: "305-348-2797"
-  }
-];
+type Page = "home" | "resources" | "detail" | "contact" | "faculty" | "admin" | "notFound";
 
 const guidedOptions: { label: string; type: Resource["type"] }[] = [
   { label: "My mental or emotional health", type: "Mental health" },
@@ -96,6 +16,29 @@ const guidedOptions: { label: string; type: Resource["type"] }[] = [
   { label: "Something happened and I need support", type: "Safety & support" },
   { label: "Building healthier habits", type: "Wellbeing" }
 ];
+
+const iconNames = new Set<IconName>([
+  "arrow", "calendar", "chat", "chevron", "clock", "heart", "location",
+  "menu", "phone", "search", "shield", "spark", "user", "x"
+]);
+const resourceTints = new Set<Resource["tint"]>(["lavender", "mint", "peach", "blue"]);
+
+function isIconName(value: string): value is IconName {
+  return iconNames.has(value as IconName);
+}
+
+function isResourceTint(value: string): value is Resource["tint"] {
+  return resourceTints.has(value as Resource["tint"]);
+}
+
+const bundledResources: Resource[] = resourceSeedData
+  .filter((resource) => resource.isActive)
+  .map((resource) => {
+    if (!isIconName(resource.icon) || !isResourceTint(resource.tint)) {
+      throw new Error(`Bundled resource ${resource.id} has an unsupported icon or tint.`);
+    }
+    return { ...resource, icon: resource.icon, tint: resource.tint };
+  });
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -194,18 +137,26 @@ function Button({
   );
 }
 
-function Logo() {
+function Logo({ onClick }: { onClick: () => void }) {
   return (
-    <button className="brand" onClick={() => window.location.reload()} aria-label="Panther Care home">
+    <button className="brand" onClick={onClick} aria-label="Panther Care home">
       <span className="brand-mark"><span>+</span></span>
       <span><b>Panther Care</b><small>FIU Student Health & Wellness</small></span>
     </button>
   );
 }
 
-function ResourceCard({ resource, onOpen }: { resource: Resource; onOpen: () => void }) {
+function ResourceCard({
+  resource,
+  onOpen,
+  showStats = false
+}: {
+  resource: Resource;
+  onOpen: () => void;
+  showStats?: boolean;
+}) {
   return (
-    <article className="resource-card" onClick={onOpen}>
+    <article className="resource-card">
       <div className={`resource-icon ${resource.tint}`}>
         <Icon name={resource.icon} size={25} />
       </div>
@@ -215,6 +166,7 @@ function ResourceCard({ resource, onOpen }: { resource: Resource; onOpen: () => 
       <div className="meta">
         <span><Icon name="location" size={16} />{resource.location}</span>
         <span><Icon name="clock" size={16} />{resource.availability}</span>
+        {showStats && <span>{resource.viewCount ?? 0} views · {resource.searchCount ?? 0} searches</span>}
       </div>
       <button className="card-link" onClick={onOpen}>
         View resource <Icon name="arrow" size={17} />
@@ -224,10 +176,36 @@ function ResourceCard({ resource, onOpen }: { resource: Resource; onOpen: () => 
 }
 
 function App() {
-  const [page, setPage] = useState<Page>("home");
-  const [selected, setSelected] = useState<Resource>(resources[0]);
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<"All" | Resource["type"]>("All");
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [resources, setResources] = useState<Resource[]>(bundledResources);
+  const [resourcesLoading, setResourcesLoading] = useState(true);
+  const pendingViews = useRef(new Set<number>());
+  const resourceMatch = matchPath("/resources/:resourceId", location.pathname);
+  const selected = resources.find(
+    (resource) => resource.id === Number(resourceMatch?.params.resourceId)
+  );
+  const page: Page =
+    location.pathname === "/"
+      ? "home"
+      : location.pathname === "/resources"
+        ? "resources"
+        : location.pathname === "/contact"
+          ? "contact"
+          : location.pathname === "/faculty"
+            ? "faculty"
+            : location.pathname === "/admin"
+              ? "admin"
+          : resourceMatch
+            ? "detail"
+            : "notFound";
+  const queryParams = new URLSearchParams(location.search);
+  const search = queryParams.get("q") ?? "";
+  const requestedFilter = queryParams.get("type");
+  const filter: "All" | Resource["type"] =
+    guidedOptions.some((option) => option.type === requestedFilter)
+      ? requestedFilter as Resource["type"]
+      : "All";
   const [guide, setGuide] = useState(false);
   const [menu, setMenu] = useState(false);
   const [callModal, setCallModal] = useState<{ isOpen: boolean; phone: string; title?: string; isEmergency?: boolean }>({
@@ -276,10 +254,133 @@ function App() {
     () =>
       resources.filter((r) =>
         (filter === "All" || r.type === filter) &&
-        `${r.title} ${r.type} ${r.blurb}`.toLowerCase().includes(search.toLowerCase())
+        `${r.title} ${r.type} ${r.category} ${r.blurb} ${r.location} ${r.services.join(" ")} ${(r.keywords ?? []).join(" ")}`
+          .toLowerCase()
+          .includes(search.toLowerCase())
       ),
-    [search, filter]
+    [resources, search, filter]
   );
+  const popularResources = useMemo(
+    () => [...resources]
+      .sort((left, right) => (right.viewCount ?? 0) - (left.viewCount ?? 0) || left.title.localeCompare(right.title))
+      .slice(0, 3),
+    [resources]
+  );
+
+  useEffect(() => {
+    if (page === "admin" || page === "contact") return;
+    const controller = new AbortController();
+
+    fetch("/api/resources", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Resource API returned HTTP ${response.status}`);
+        }
+        return response.json() as Promise<Resource[]>;
+      })
+      .then((items) => {
+        if (!Array.isArray(items)) {
+          throw new Error("Resource API returned an invalid response.");
+        }
+        if (items.length === 0) {
+          setResources(bundledResources);
+          console.warn("Resource API returned no active records; using bundled resources.");
+        } else {
+          setResources(items);
+        }
+        setResourcesLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        console.error("Unable to load resources; using bundled fallback:", error);
+        setResources(bundledResources);
+        setResourcesLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [page]);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (page !== "detail" || !selected || pendingViews.current.has(selected.id)) return;
+    pendingViews.current.add(selected.id);
+
+    fetch(`/api/resources/${selected.id}/view`, { method: "POST" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`View tracking returned HTTP ${response.status}`);
+        return response.json() as Promise<{ viewCount: number }>;
+      })
+      .then(({ viewCount }) => {
+        setResources((current) => current.map((resource) =>
+          resource.id === selected.id ? { ...resource, viewCount } : resource
+        ));
+      })
+      .catch((error: unknown) => {
+        console.error("Unable to record resource view:", error);
+      })
+      .finally(() => {
+        pendingViews.current.delete(selected.id);
+      });
+  }, [page, selected?.id]);
+
+  const navigateTo = (path: string) => {
+    setMenu(false);
+    navigate(path);
+  };
+
+  const trackSearch = (value: string) => {
+    const normalized = value.trim().toLowerCase();
+    if (!normalized) return;
+    const matchedIds = resources
+      .filter((resource) =>
+        `${resource.title} ${resource.type} ${resource.category} ${resource.blurb} ${resource.location} ${resource.services.join(" ")} ${(resource.keywords ?? []).join(" ")}`
+          .toLowerCase()
+          .includes(normalized)
+      )
+      .map((resource) => resource.id);
+    if (matchedIds.length === 0) return;
+
+    fetch("/api/resources/search-count", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ resourceIds: matchedIds })
+    }).then((response) => {
+      if (!response.ok) throw new Error(`Search tracking returned HTTP ${response.status}`);
+    }).catch((error: unknown) => {
+      console.error("Unable to record resource search counts:", error);
+    });
+  };
+
+  const updateResourceQuery = (
+    updates: { search?: string; type?: string },
+    replace = false
+  ) => {
+    const params = new URLSearchParams(location.search);
+    if (updates.search !== undefined) {
+      if (updates.search) params.set("q", updates.search);
+      else params.delete("q");
+    }
+    if (updates.type !== undefined) {
+      if (updates.type === "All") params.delete("type");
+      else params.set("type", updates.type);
+    }
+    const query = params.toString();
+    navigate(
+      { pathname: "/resources", search: query ? `?${query}` : "" },
+      { replace }
+    );
+  };
+
+  const resourcesPath = () => {
+    const params = new URLSearchParams();
+    if (search) params.set("q", search);
+    if (filter !== "All") params.set("type", filter);
+    const query = params.toString();
+    return `/resources${query ? `?${query}` : ""}`;
+  };
 
   useEffect(() => {
     if (!guide) return;
@@ -298,16 +399,12 @@ function App() {
   };
 
   const selectNeed = (type: Resource["type"]) => {
-    setFilter(type);
     setGuide(false);
-    setPage("resources");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigateTo(`/resources?type=${encodeURIComponent(type)}`);
   };
 
   const openResource = (resource: Resource) => {
-    setSelected(resource);
-    setPage("detail");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigateTo(`/resources/${resource.id}`);
   };
 
   const handleCallClick = (phoneNumber: string, isEmergency: boolean = false, title?: string) => {
@@ -348,15 +445,17 @@ function App() {
       </div>
 
       <header>
-        <Logo />
+        <Logo onClick={() => navigateTo("/")} />
         <nav className={menu ? "open" : ""}>
-          <button className={page === "home" ? "active" : ""} onClick={() => { setPage("home"); setMenu(false); }}>Home</button>
-          <button className={page === "resources" ? "active" : ""} onClick={() => { setPage("resources"); setMenu(false); }}>Find care</button>
-          <button className={page === "contact" ? "active" : ""} onClick={() => { setPage("contact"); setMenu(false); }}>Contact numbers</button>
+          <button className={page === "home" ? "active" : ""} onClick={() => navigateTo("/")}>Home</button>
+          <button className={page === "resources" ? "active" : ""} onClick={() => navigateTo(resourcesPath())}>Find care</button>
+          <button className={page === "contact" ? "active" : ""} onClick={() => navigateTo("/contact")}>Contact numbers</button>
+          <button className={page === "faculty" ? "active" : ""} onClick={() => navigateTo("/faculty")}>Faculty</button>
+          <button className={page === "admin" ? "active" : ""} onClick={() => navigateTo("/admin")}>Admin</button>
           <button onClick={openGuide}>Not sure where to start?</button>
         </nav>
         <div className="header-actions">
-          <button className="icon-button" aria-label="Search" onClick={() => setPage("resources")}><Icon name="search" /></button>
+          <button className="icon-button" aria-label="Search" onClick={() => navigateTo(resourcesPath())}><Icon name="search" /></button>
         </div>
         <button className="mobile-menu" aria-label="Open menu" onClick={() => setMenu(!menu)}>
           <Icon name={menu ? "x" : "menu"} />
@@ -374,7 +473,7 @@ function App() {
                 Simple, confidential, and here when you need it.
               </p>
               <div className="hero-actions">
-                <Button icon="arrow" onClick={() => setPage("resources")}>Find a resource</Button>
+                <Button icon="arrow" onClick={() => navigateTo(resourcesPath())}>Find a resource</Button>
                 <button className="btn btn-secondary" onClick={openGuide}>
                   Help me choose
                 </button>
@@ -411,7 +510,7 @@ function App() {
                 ["I need support after something happened", "shield", "Safety & support"],
                 ["I want to feel healthier", "spark", "Wellbeing"]
               ].map(([label, icon, type]) => (
-                <button key={label} className="quick-card" onClick={() => { setFilter(type as Resource["type"]); setPage("resources"); }}>
+                <button key={label} className="quick-card" onClick={() => selectNeed(type as Resource["type"])}>
                   <span><Icon name={icon as IconName} /></span>
                   <b>{label}</b>
                   <small>{type}</small>
@@ -420,18 +519,45 @@ function App() {
             </div>
           </section>
 
+          <section className="emergency-section" aria-labelledby="emergency-heading">
+            <div>
+              <span className="section-label">IMMEDIATE SUPPORT</span>
+              <h2 id="emergency-heading">Need help right now?</h2>
+              <p>
+                If someone is in immediate danger or needs urgent medical help, call 911.
+                For emotional crisis support, call or text 988, available 24/7.
+              </p>
+            </div>
+            <div className="emergency-actions">
+              <a className="btn btn-primary" href="tel:911">Call 911</a>
+              <button
+                className="btn btn-secondary"
+                type="button"
+                onClick={() => handleCallClick("988", true, "Crisis Support Line")}
+              >
+                Call or text 988
+              </button>
+            </div>
+          </section>
+
           <section className="featured">
             <div className="section-heading">
               <div>
-                <span className="section-label">POPULAR RESOURCES</span>
-                <h2>Care students use most</h2>
+                <span className="section-label">STUDENT ACTIVITY</span>
+                <h2>Most viewed resources</h2>
               </div>
-              <button onClick={() => setPage("resources")}>View all resources <Icon name="chevron" size={16} /></button>
+              <button onClick={() => navigateTo(resourcesPath())}>View all resources <Icon name="chevron" size={16} /></button>
             </div>
             <div className="resource-grid">
-              {resources.slice(0, 3).map((r) => (
-                <ResourceCard key={r.id} resource={r} onOpen={() => openResource(r)} />
-              ))}
+              {resourcesLoading && resources.length === 0 ? (
+                <p>Loading resources…</p>
+              ) : resources.length === 0 ? (
+                <p>No resources are available yet.</p>
+              ) : (
+                popularResources.map((r) => (
+                  <ResourceCard key={r.id} resource={r} onOpen={() => openResource(r)} showStats />
+                ))
+              )}
             </div>
           </section>
 
@@ -460,22 +586,31 @@ function App() {
             <span className="section-label">RESOURCE DIRECTORY</span>
             <h1>Find the care that fits.</h1>
             <p>Search support available to all currently enrolled FIU students.</p>
-            <label className="search-box">
+            <form className="search-box" role="search" aria-label="Search resources" onSubmit={(event) => {
+              event.preventDefault();
+              trackSearch(search);
+            }}>
               <Icon name="search" />
               <input
+                type="search"
+                aria-label="Search by need, service, or keyword"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => updateResourceQuery({ search: e.target.value }, true)}
                 placeholder="Search by need, service, or keyword"
               />
               <span>⌘ K</span>
-            </label>
+            </form>
           </section>
           <section className="listing-content">
             <div className="filters">
               <b>Filter by</b>
-              {["All", "Mental health", "Physical health", "Safety & support", "Wellbeing"].map((f) => (
-                <button key={f} className={filter === f ? "selected" : ""} onClick={() => setFilter(f as "All" | Resource["type"])}>
-                  {f}
+              {["All", "Mental health", "Physical health", "Safety & support", "Wellbeing"].map((type) => (
+                <button
+                  key={type}
+                  className={filter === type ? "selected" : ""}
+                  onClick={() => updateResourceQuery({ type })}
+                >
+                  {type}
                 </button>
               ))}
             </div>
@@ -485,9 +620,17 @@ function App() {
                 <span>Available to FIU students</span>
               </div>
               <div className="resource-grid">
-                {filtered.map((r) => (
-                  <ResourceCard key={r.id} resource={r} onOpen={() => openResource(r)} />
-                ))}
+                {resourcesLoading && resources.length === 0 ? (
+                  <p>Loading resources…</p>
+                ) : resources.length === 0 ? (
+                  <p>No resources are available yet.</p>
+                ) : filtered.length === 0 ? (
+                  <p>No resources match your search.</p>
+                ) : (
+                  filtered.map((r) => (
+                    <ResourceCard key={r.id} resource={r} onOpen={() => openResource(r)} />
+                  ))
+                )}
               </div>
             </div>
           </section>
@@ -496,41 +639,76 @@ function App() {
 
       {page === "detail" && (
         <main className="detail-page">
-          <button className="back-link" onClick={() => setPage("resources")}>← Back to all resources</button>
-          <div className="detail-layout">
-            <article className="detail-main">
-              <div className={`resource-icon large ${selected.tint}`}>
-                <Icon name={selected.icon} size={30} />
+          {resourcesLoading && resources.length === 0 ? (
+            <p>Loading resource…</p>
+          ) : (
+            <>
+              {!selected ? (
+                <section className="section">
+                  <h1>Resource not found</h1>
+                  <button className="btn btn-secondary" onClick={() => navigateTo("/resources")}>Browse all resources</button>
+                </section>
+              ) : (
+                <>
+              <button className="back-link" onClick={() => navigateTo(resourcesPath())}>← Back to all resources</button>
+              <div className="detail-layout">
+                <article className="detail-main">
+                  <div className={`resource-icon large ${selected.tint}`}>
+                    <Icon name={selected.icon} size={30} />
+                  </div>
+                  <span className="eyebrow">{selected.type}</span>
+                  <h1>{selected.title}</h1>
+                  <p className="lead">{selected.blurb}</p>
+                  <hr />
+                  <h3>Services</h3>
+                  <ul>
+                    {selected.services.map((service) => <li key={service}>{service}</li>)}
+                  </ul>
+                  <h3>Location and hours</h3>
+                  <dl className="detail-info">
+                    <dt>Location</dt>
+                    <dd>{selected.location || "Contact the service for location details."}</dd>
+                    <dt>Hours</dt>
+                    <dd>{selected.hours || "Check the official website for current hours."}</dd>
+                    {selected.availability && (
+                      <>
+                        <dt>Availability</dt>
+                        <dd>{selected.availability}</dd>
+                      </>
+                    )}
+                  </dl>
+                </article>
+                <aside className="action-card">
+                  <span className="status-dot">Accepting appointments</span>
+                  <h2>Ready to connect?</h2>
+                  <button
+                    onClick={() => handleCallClick(selected.phone, false, selected.title)}
+                    className="btn btn-primary"
+                    aria-label={`Call ${selected.title} at ${selected.phone}`}
+                  >
+                    📞 Call to schedule
+                  </button>
+                  <a
+                    href={selected.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    🌐 Visit website
+                  </a>
+                </aside>
               </div>
-              <span className="eyebrow">{selected.type}</span>
-              <h1>{selected.title}</h1>
-              <p className="lead">{selected.blurb}</p>
-              <hr />
-              <h3>Services</h3>
-              <ul>
-                {selected.services.map((service) => <li key={service}>{service}</li>)}
-              </ul>
-            </article>
-            <aside className="action-card">
-              <span className="status-dot">Accepting appointments</span>
-              <h2>Ready to connect?</h2>
-              <button 
-                onClick={() => handleCallClick(selected.phone, false, selected.title)}
-                className="btn btn-primary"
-                aria-label={`Call ${selected.title} at ${selected.phone}`}
-              >
-                📞 Call to schedule
-              </button>
-              <a 
-                href={selected.website}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary"
-              >
-                🌐 Visit website
-              </a>
-            </aside>
-          </div>
+                </>
+              )}
+            </>
+          )}
+        </main>
+      )}
+
+      {page === "notFound" && (
+        <main className="section">
+          <h1>Page not found</h1>
+          <button className="btn btn-secondary" onClick={() => navigateTo("/")}>Return home</button>
         </main>
       )}
 
@@ -538,9 +716,18 @@ function App() {
         <ContactInfoPage
           numbers={contactNumbers}
           onCall={handleCallClick}
-          onBack={() => setPage("home")}
+          onBack={() => navigateTo("/")}
         />
       )}
+
+      {page === "faculty" && (
+        <FacultyPage
+          resources={resources}
+          loading={resourcesLoading}
+        />
+      )}
+
+      {page === "admin" && <AdminPage />}
 
       {guide && (
         <div
@@ -589,7 +776,7 @@ function App() {
         onCancel={handleCallCancel}
         onViewAllNumbers={() => {
           handleCallCancel();
-          setPage("contact");
+          navigateTo("/contact");
         }}
       />
     </div>
