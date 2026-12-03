@@ -210,3 +210,213 @@ h2 { color: var(--navy); font-size: 32px; letter-spacing: -.035em; margin: 8px 0
   .guide-modal { padding: 32px 22px 24px; }
   .guided h2 { font-size: 30px; }
 }
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.admin-sign-in input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #bdc5c9;
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: white;
+  color: var(--ink);
+}
+.detail-info {
+  display: grid;
+  grid-template-columns: minmax(100px, 130px) 1fr;
+  gap: 10px 18px;
+  line-height: 1.5;
+}
+.detail-info dt { font-weight: 700; }
+.detail-info dd { margin: 0; color: var(--muted); }
+.emergency-section {
+  max-width: 1132px;
+  margin: 0 auto;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border: 1px solid #e6c6b6;
+  border-radius: 20px;
+  background: #fff7f2;
+}
+.emergency-section h2 { font-size: 27px; }
+.emergency-section p {
+  max-width: 720px;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.emergency-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.faculty-page,
+.admin-page {
+  max-width: 1120px;
+  min-height: 700px;
+  margin: auto;
+  padding: 52px 24px 90px;
+}
+.faculty-intro,
+.admin-intro { max-width: 760px; margin-bottom: 48px; }
+.faculty-intro h1,
+.admin-intro h1 {
+  margin: 12px 0;
+  color: var(--navy);
+  font-size: clamp(38px, 5vw, 56px);
+  letter-spacing: -.05em;
+}
+.faculty-intro p,
+.admin-intro p { color: var(--muted); font-size: 17px; line-height: 1.6; }
+.faculty-section,
+.admin-section {
+  margin: 0 0 42px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+}
+.faculty-section > p { color: var(--muted); line-height: 1.6; }
+.faculty-concern-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.faculty-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--cream);
+}
+.faculty-card h3,
+.faculty-resource-list h3 { margin: 0 0 8px; color: var(--navy); }
+.faculty-card p,
+.faculty-resource-list p { margin: 0; color: var(--muted); line-height: 1.55; }
+.faculty-disclaimer {
+  margin-top: 22px;
+  padding: 16px;
+  border-left: 4px solid var(--gold);
+  background: #fffaf0;
+}
+.faculty-resource-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.faculty-resource-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.faculty-resource-list a { color: var(--navy); font-weight: 700; }
+.admin-sign-in {
+  max-width: 520px;
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+}
+.admin-sign-in h2,
+.admin-section h2 { margin-top: 0; font-size: 25px; }
+.admin-sign-in p,
+.admin-section-heading p { color: var(--muted); line-height: 1.5; }
+.admin-sign-in label,
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.admin-section-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.admin-resource-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-resource-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.admin-resource-list li > div { display: grid; gap: 4px; }
+.admin-resource-list span,
+.admin-issue small,
+.admin-security-note { color: var(--muted); font-size: 12px; }
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.admin-form textarea { min-height: 95px; resize: vertical; }
+.admin-form-wide { grid-column: 1 / -1; }
+.admin-checkbox {
+  grid-template-columns: auto 1fr !important;
+  align-items: center;
+}
+.admin-checkbox input,
+.admin-issue input { width: auto; min-height: auto; }
+.admin-form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin-issue-list { display: grid; gap: 12px; margin-top: 24px; }
+.admin-issue {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.admin-issue h3,
+.admin-issue p { margin: 0; }
+.admin-issue label { display: flex; align-items: center; gap: 8px; }
+.admin-message { padding: 12px 16px; border-radius: 10px; background: var(--mint); }
+.admin-message.error { background: #fff0ed; color: #842d1d; }
+
+@media (max-width: 900px) {
+  header { position: relative; }
+  header > nav.open {
+    position: absolute;
+    z-index: 20;
+    top: 70px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 12px 24px #071f3b1a;
+  }
+  header > nav.open button { padding: 12px 0; text-align: left; }
+  .emergency-section,
+  .faculty-resource-list li,
+  .admin-section-heading { align-items: stretch; flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .emergency-section { margin: 0 18px; padding: 22px; }
+  .emergency-actions { flex-direction: column; }
+  .faculty-concern-grid,
+  .admin-form { grid-template-columns: 1fr; }
+  .admin-form-wide { grid-column: auto; }
+  .faculty-section,
+  .admin-section { padding: 20px; }
+}
