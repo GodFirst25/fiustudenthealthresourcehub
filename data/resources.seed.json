@@ -6,14 +6,29 @@
     "category": "Mental health",
     "blurb": "Confidential counseling, groups, and support for your emotional wellbeing.",
     "location": "MMC & BBC",
-    "availability": "Open today",
+    "availability": "Check official website",
     "icon": "chat",
     "tint": "lavender",
-    "services": ["Individual counseling", "Crisis support", "Group sessions"],
+    "services": [
+      "Individual counseling",
+      "Crisis support",
+      "Group sessions"
+    ],
     "website": "https://counseling.fiu.edu/",
     "phone": "305-348-2277",
-    "keywords": ["counseling", "therapy", "crisis", "emotional wellbeing"],
-    "audience": ["students"],
+    "keywords": [
+      "counseling",
+      "therapy",
+      "crisis",
+      "emotional wellbeing",
+      "mental health",
+      "stress",
+      "emotional support",
+      "psychological services"
+    ],
+    "audience": [
+      "students"
+    ],
     "isActive": true
   },
   {
@@ -23,14 +38,30 @@
     "category": "Physical health",
     "blurb": "Primary care, immunizations, lab services, and same-day sick visits.",
     "location": "MMC & BBC",
-    "availability": "Open today",
+    "availability": "Check official website",
     "icon": "heart",
     "tint": "mint",
-    "services": ["General checkups", "Immunizations", "Lab services"],
+    "services": [
+      "General checkups",
+      "Immunizations",
+      "Lab services"
+    ],
     "website": "https://dasa.fiu.edu/all-departments/student-health/",
-    "phone": "305-348-2401",
-    "keywords": ["primary care", "immunizations", "lab", "medical"],
-    "audience": ["students"],
+    "phone": "305-348-8385",
+    "keywords": [
+      "primary care",
+      "immunizations",
+      "lab",
+      "medical",
+      "health",
+      "clinic",
+      "medical care",
+      "checkup",
+      "student health"
+    ],
+    "audience": [
+      "students"
+    ],
     "isActive": true
   },
   {
@@ -40,15 +71,34 @@
     "category": "Safety & support",
     "blurb": "Free, confidential support and advocacy available 24 hours a day.",
     "location": "Virtual & on campus",
-    "availability": "24/7 support",
+    "availability": "Check official website",
     "icon": "shield",
     "tint": "peach",
-    "services": ["Advocacy", "Safety planning", "Crisis response"],
+    "services": [
+      "Advocacy",
+      "Safety planning",
+      "Crisis response"
+    ],
     "website": "https://dasa.fiu.edu/all-departments/victim-empowerment/",
-    "phone": "305-348-3050",
-    "keywords": ["victim", "advocacy", "safety", "crisis"],
-    "audience": ["students"],
-    "isActive": true
+    "phone": "305-348-2277",
+    "keywords": [
+      "victim",
+      "advocacy",
+      "safety",
+      "crisis",
+      "victim support",
+      "crisis support",
+      "violence",
+      "confidential counseling",
+      "domestic violence",
+      "sexual assault",
+      "stalking"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "advocacy@fiu.edu"
   },
   {
     "id": 4,
@@ -57,14 +107,677 @@
     "category": "Wellbeing",
     "blurb": "Nutrition, sleep, movement, and stress-management coaching for students.",
     "location": "Student Wellness Center",
-    "availability": "Weekdays",
+    "availability": "Check official website",
     "icon": "spark",
     "tint": "blue",
-    "services": ["Wellness coaching", "Nutrition planning", "Sleep support"],
+    "services": [
+      "Wellness coaching",
+      "Nutrition planning",
+      "Sleep support"
+    ],
     "website": "https://dasa.fiu.edu/all-departments/wellness-recreation/",
-    "phone": "305-348-2797",
-    "keywords": ["nutrition", "sleep", "movement", "stress management"],
-    "audience": ["students"],
+    "phone": "305-348-4020",
+    "keywords": [
+      "nutrition",
+      "sleep",
+      "movement",
+      "stress management",
+      "healthy living",
+      "student wellness",
+      "sleep health",
+      "sexual health",
+      "health education",
+      "tobacco cessation"
+    ],
+    "audience": [
+      "students"
+    ],
     "isActive": true
+  },
+  {
+    "id": 5,
+    "title": "FIU Student Food Pantry",
+    "type": "Safety & support",
+    "category": "food_assistance",
+    "blurb": "FIU provides student food pantries at the Modesto A. Maidique Campus and Biscayne Bay Campus. Available items include non-perishable food and toiletries. Currently enrolled students can use the pantry without proving financial need. Check the official website for current hours and requirements.",
+    "location": "MMC & BBC",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Food assistance",
+      "Toiletries"
+    ],
+    "website": "https://dasa.fiu.edu/all-departments/student-food-pantry/",
+    "phone": "305-348-6995",
+    "keywords": [
+      "food",
+      "food pantry",
+      "food assistance",
+      "basic needs",
+      "groceries",
+      "toiletries"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "pantry@fiu.edu"
+  },
+  {
+    "id": 6,
+    "title": "FIU Office of Employee Assistance",
+    "type": "Mental health",
+    "category": "counseling",
+    "blurb": "FIU offers free, confidential professional assistance to faculty and staff and their families. Services include mental health assessments, brief interventions, referrals, crisis support, and educational programs. Call 305-348-2469 for appointments or information. FIU lists locations at Green Library 473 at MMC and Academic Center II 246B at BBC. Confirm current hours and availability directly with the office.",
+    "location": "Green Library 473 (MMC); Academic Center II 246B (BBC)",
+    "availability": "Check official website",
+    "icon": "chat",
+    "tint": "lavender",
+    "services": [
+      "Mental health assessments",
+      "Brief interventions",
+      "Referrals",
+      "Crisis support",
+      "Educational programs"
+    ],
+    "website": "https://hr.fiu.edu/employees-affiliates/assistance-wellness/",
+    "phone": "305-348-2469",
+    "keywords": [
+      "employee assistance",
+      "faculty support",
+      "staff support",
+      "mental health",
+      "counseling",
+      "stress management",
+      "confidential support",
+      "employee wellness"
+    ],
+    "audience": [
+      "faculty",
+      "staff"
+    ],
+    "isActive": true
+  },
+  {
+    "id": 7,
+    "title": "FIU Employee Wellness Program",
+    "type": "Wellbeing",
+    "category": "wellness",
+    "blurb": "FIU offers voluntary wellness resources and activities for faculty and staff focused on healthy eating, physical activity, tobacco cessation, and stress management. Check the official FIU policy and Human Resources website for current programs and participation details.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "spark",
+    "tint": "blue",
+    "services": [
+      "Healthy eating",
+      "Physical activity",
+      "Tobacco cessation",
+      "Stress management"
+    ],
+    "website": "https://policies.fiu.edu/policy/817",
+    "phone": "305-348-4181",
+    "keywords": [
+      "employee wellness",
+      "faculty wellness",
+      "staff wellness",
+      "healthy eating",
+      "physical activity",
+      "stress management",
+      "tobacco cessation",
+      "healthy lifestyle"
+    ],
+    "audience": [
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "benefits@fiu.edu"
+  },
+  {
+    "id": 8,
+    "title": "FIU Employee Health Insurance and Benefits",
+    "type": "Physical health",
+    "category": "insurance",
+    "blurb": "FIU Human Resources provides information about employee medical insurance, prescription drug coverage, dental and vision plans, and other benefits. Eligibility and available plans depend on employment circumstances. Visit the official website for current plan details and enrollment information.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "heart",
+    "tint": "mint",
+    "services": [
+      "Medical insurance information",
+      "Prescription coverage information",
+      "Dental and vision plan information"
+    ],
+    "website": "https://hr.fiu.edu/",
+    "phone": "305-348-4181",
+    "keywords": [
+      "employee health insurance",
+      "faculty benefits",
+      "staff benefits",
+      "medical insurance",
+      "prescription coverage",
+      "dental insurance",
+      "vision insurance",
+      "benefits enrollment"
+    ],
+    "audience": [
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "benefits@fiu.edu"
+  },
+  {
+    "id": 9,
+    "title": "FIU Tender Loving Care (TLC) Brigade",
+    "type": "Safety & support",
+    "category": "food_assistance",
+    "blurb": "FIU employee support initiatives include a food bank program and other assistance for eligible faculty and staff. Contact FIU Human Resources to confirm current program availability, eligibility, and how to request assistance.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Food bank assistance"
+    ],
+    "website": "https://hr.fiu.edu/employees-affiliates/assistance-wellness/tlc/",
+    "phone": "305-348-0101",
+    "keywords": [
+      "employee food assistance",
+      "faculty support",
+      "staff support",
+      "food bank",
+      "basic needs",
+      "employee assistance",
+      "hardship support"
+    ],
+    "audience": [
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "hrrel@fiu.edu"
+  },
+  {
+    "id": 10,
+    "title": "FIU Health Faculty Group Practice",
+    "type": "Physical health",
+    "category": "healthcare",
+    "blurb": "FIU Health partners with Baptist Health South Florida to provide primary and specialty medical care through its Faculty Group Practice. Visit the official website to explore available physicians, specialties, locations, and appointment options. Confirm insurance coverage and costs directly with the provider.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "heart",
+    "tint": "mint",
+    "services": [
+      "Primary care",
+      "Specialty care"
+    ],
+    "website": "https://health.fiu.edu/",
+    "phone": "",
+    "keywords": [
+      "FIU Health",
+      "primary care",
+      "medical care",
+      "specialty care",
+      "doctors",
+      "physicians",
+      "medical appointments"
+    ],
+    "audience": [
+      "students",
+      "faculty",
+      "staff"
+    ],
+    "isActive": true
+  },
+  {
+    "id": 11,
+    "title": "FIU Student Health Insurance and Health Compliance",
+    "type": "Physical health",
+    "category": "insurance",
+    "blurb": "FIU provides information about student health insurance plans, enrollment requirements, approved insurance options, and resolving insurance holds. Requirements vary by student status and academic program. Domestic students who need help finding coverage can also access information about health insurance enrollment assistance.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "heart",
+    "tint": "mint",
+    "services": [
+      "Insurance enrollment information",
+      "Health compliance information"
+    ],
+    "website": "https://dasa.fiu.edu/student-support/wellness/immunization-insurance/health-insurance-at-fiu/",
+    "phone": "305-348-2688",
+    "keywords": [
+      "student health insurance",
+      "insurance plans",
+      "health coverage",
+      "insurance enrollment",
+      "insurance hold",
+      "health compliance",
+      "insurance assistance"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "immune@fiu.edu"
+  },
+  {
+    "id": 12,
+    "title": "FIU MiResource Mental Health Directory",
+    "type": "Mental health",
+    "category": "counseling",
+    "blurb": "FIU connects students with MiResource, a directory for finding off-campus mental health professionals and exploring therapy, medication services, and other support options. Availability and costs vary by provider. Check the directory for current listings and eligibility.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "chat",
+    "tint": "lavender",
+    "services": [
+      "Mental health provider directory"
+    ],
+    "website": "https://go.fiu.edu/miresource",
+    "phone": "",
+    "keywords": [
+      "MiResource",
+      "mental health",
+      "therapists",
+      "psychologists",
+      "psychiatrists",
+      "therapy",
+      "off-campus counseling",
+      "mental health directory"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true
+  },
+  {
+    "id": 13,
+    "title": "FIU Health Compliance and Immunization",
+    "type": "Physical health",
+    "category": "healthcare",
+    "blurb": "FIU Health Compliance helps students with required immunization records, vaccination requirements, and registration holds. The office provides instructions for submitting documentation and information about applicable vaccine waivers. Visit the official website for current requirements and contact information.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "heart",
+    "tint": "mint",
+    "services": [
+      "Immunization requirements",
+      "Vaccination record submission",
+      "Vaccine waiver information"
+    ],
+    "website": "https://dasa.fiu.edu/student-support/wellness/immunization-insurance/",
+    "phone": "",
+    "keywords": [
+      "health compliance",
+      "immunization",
+      "vaccination",
+      "vaccine records",
+      "registration hold",
+      "MMR",
+      "hepatitis B",
+      "meningitis"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "vpdsa@fiu.edu"
+  },
+  {
+    "id": 14,
+    "title": "FIU Occupational Health and Safety Program",
+    "type": "Physical health",
+    "category": "healthcare",
+    "blurb": "FIU's Occupational Health and Safety Program helps identify and address health risks associated with certain workplace exposures. It applies to designated roles involving biological, chemical, or physical hazards, laboratory animals, bloodborne pathogens, or respirator use. Eligibility and medical clearance requirements depend on the role and exposure assessment.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "heart",
+    "tint": "mint",
+    "services": [
+      "Workplace health risk assessment",
+      "Medical clearance guidance"
+    ],
+    "website": "https://ehs.fiu.edu/safety-programs/biological/occupational-health-safety/",
+    "phone": "305-348-2621",
+    "keywords": [
+      "occupational health",
+      "workplace safety",
+      "employee health",
+      "laboratory safety",
+      "chemical exposure",
+      "biological hazards",
+      "medical clearance",
+      "respirator clearance"
+    ],
+    "audience": [
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "ehs@fiu.edu"
+  },
+  {
+    "id": 15,
+    "title": "FIU Workplace Ergonomics Resources",
+    "type": "Wellbeing",
+    "category": "wellness",
+    "blurb": "FIU Environmental Health and Safety provides guidance for setting up comfortable and safer workstations, reducing repetitive-motion injuries and physical strain, and improving office or home workspaces. Employees can review the workstation checklist and request an ergonomic assessment when needed.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "spark",
+    "tint": "blue",
+    "services": [
+      "Workstation guidance",
+      "Ergonomic assessments"
+    ],
+    "website": "https://ehs.fiu.edu/safety-programs/general/ergonomics/",
+    "phone": "305-348-2621",
+    "keywords": [
+      "ergonomics",
+      "workplace wellness",
+      "office ergonomics",
+      "home workstation",
+      "back pain prevention",
+      "posture",
+      "workstation assessment",
+      "employee safety"
+    ],
+    "audience": [
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "ehs@fiu.edu"
+  },
+  {
+    "id": 16,
+    "title": "FIU Student Support and Basic Needs Resources",
+    "type": "Safety & support",
+    "category": "basic_needs",
+    "blurb": "FIU's student support and wellness resources help students locate services related to food assistance, health services, and other support needs. Students should visit the official FIU website to identify currently available programs, eligibility requirements, and contact information.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Resource referrals"
+    ],
+    "website": "https://dasa.fiu.edu/student-support/wellness/",
+    "phone": "",
+    "keywords": [
+      "basic needs",
+      "student support",
+      "food assistance",
+      "housing support",
+      "student resources",
+      "wellness",
+      "campus support"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "vpdsa@fiu.edu"
+  },
+  {
+    "id": 17,
+    "title": "FIU Disability Resource Center",
+    "type": "Safety & support",
+    "category": "accessibility",
+    "blurb": "FIU's Disability Resource Center coordinates academic accommodations, assistive technology, and accessibility support for eligible students. It also works with faculty and staff to support an accessible learning environment. Students can contact the center to discuss accommodations and available resources.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Academic accommodations",
+      "Assistive technology",
+      "Accessibility support"
+    ],
+    "website": "https://drc.fiu.edu/",
+    "phone": "305-348-3532",
+    "keywords": [
+      "disability services",
+      "academic accommodations",
+      "accessibility",
+      "assistive technology",
+      "learning support",
+      "accessible education",
+      "student support"
+    ],
+    "audience": [
+      "students",
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "drc@fiu.edu"
+  },
+  {
+    "id": 18,
+    "title": "FIU Student Health Clinics - Medication Information",
+    "type": "Physical health",
+    "category": "pharmacy",
+    "blurb": "FIU Student Health Clinics provide medical services to students, including information about medications and related care. Available services, medication costs, and insurance coverage may vary. Visit the official FIU Student Health Clinics website for current services and information before visiting.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "heart",
+    "tint": "mint",
+    "services": [
+      "Medication information"
+    ],
+    "website": "https://dasa.fiu.edu/campus-spaces/student-health-clinics/",
+    "phone": "305-348-8385",
+    "keywords": [
+      "pharmacy",
+      "prescriptions",
+      "medications",
+      "over-the-counter medicine",
+      "student health",
+      "prescription refills",
+      "pharmacy options"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "vpdsa@fiu.edu"
+  },
+  {
+    "id": 19,
+    "title": "FIU Campus Recreation and Fitness Centers",
+    "type": "Wellbeing",
+    "category": "wellness",
+    "blurb": "FIU Campus Recreation offers fitness centers, group exercise classes, personal training, aquatics, and outdoor recreation at the Modesto A. Maidique Campus and Biscayne Bay Campus. Students have membership through their tuition fees. Faculty and staff can contact Campus Recreation to ask about membership options and current programs.",
+    "location": "MMC & BBC",
+    "availability": "Check official website",
+    "icon": "spark",
+    "tint": "blue",
+    "services": [
+      "Fitness centers",
+      "Group exercise",
+      "Personal training",
+      "Aquatics",
+      "Outdoor recreation"
+    ],
+    "website": "https://dasa.fiu.edu/all-departments/wellness-recreation-centers/",
+    "phone": "305-348-2575",
+    "keywords": [
+      "campus recreation",
+      "fitness center",
+      "exercise",
+      "group fitness",
+      "personal training",
+      "aquatics",
+      "outdoor recreation",
+      "physical wellness"
+    ],
+    "audience": [
+      "students",
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "wrc@fiu.edu"
+  },
+  {
+    "id": 20,
+    "title": "FIU Dean of Students and Panthers Care",
+    "type": "Safety & support",
+    "category": "basic_needs",
+    "blurb": "FIU's Dean of Students Office helps students facing personal distress, family emergencies, health issues, and other obstacles. Through Panthers Care, students can receive individual support and connections to campus resources. Faculty and staff can also use FIU's referral system to raise concerns about students who may need assistance.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Individual support",
+      "Campus resource referrals"
+    ],
+    "website": "https://dasa.fiu.edu/all-departments/dean-of-students/",
+    "phone": "",
+    "keywords": [
+      "Panthers Care",
+      "Dean of Students",
+      "student support",
+      "family emergency",
+      "crisis support",
+      "basic needs",
+      "student referral",
+      "campus resources"
+    ],
+    "audience": [
+      "students",
+      "faculty",
+      "staff"
+    ],
+    "isActive": true,
+    "email": "vpdsa@fiu.edu"
+  },
+  {
+    "id": 21,
+    "title": "FIU Emergency Aid Program",
+    "type": "Safety & support",
+    "category": "basic_needs",
+    "blurb": "FIU's Emergency Aid Program helps students facing unexpected crises that may interfere with their education, including medical emergencies, housing needs, and family hardships. Assistance may include short-term financial support, alternative resources, or referrals to campus support services. Assistance is subject to program review and available resources. Contact eaid@fiu.edu or visit FIU's official Emergency Aid webpage for current information and application instructions.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Emergency assistance",
+      "Resource referrals"
+    ],
+    "website": "https://scholarships.fiu.edu/student-resources/index.html",
+    "phone": "305-348-0349",
+    "keywords": [
+      "emergency aid",
+      "financial assistance",
+      "medical emergency",
+      "housing assistance",
+      "student hardship",
+      "crisis support",
+      "basic needs",
+      "emergency resources"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "scholarships@fiu.edu"
+  },
+  {
+    "id": 22,
+    "title": "FIU Fostering Panther Pride",
+    "type": "Safety & support",
+    "category": "basic_needs",
+    "blurb": "FIU's Fostering Panther Pride program offers tailored academic and support services to eligible students who have experienced foster care or homelessness. Students can contact the program to learn about available services, eligibility requirements, and support options.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Academic support",
+      "Student support"
+    ],
+    "website": "https://sas.fiu.edu/fostering-panther-pride/",
+    "phone": "305-348-3445",
+    "keywords": [
+      "Fostering Panther Pride",
+      "foster care",
+      "homelessness",
+      "housing insecurity",
+      "student support",
+      "basic needs",
+      "academic support"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "sas@fiu.edu"
+  },
+  {
+    "id": 23,
+    "title": "FIU Ombudsperson Services",
+    "type": "Safety & support",
+    "category": "student_support",
+    "blurb": "FIU's Ombudsperson can help students identify appropriate university resources, understand university procedures, and explore options for addressing concerns when normal communication channels have not resolved an issue. Visit the official website for current services and contact information.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "University procedure guidance",
+      "Resource referrals"
+    ],
+    "website": "https://dasa.fiu.edu/student-support/get-help/",
+    "phone": "",
+    "keywords": [
+      "ombudsperson",
+      "student advocacy",
+      "university concerns",
+      "conflict resolution",
+      "student support",
+      "university procedures",
+      "campus resources"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "vpdsa@fiu.edu"
+  },
+  {
+    "id": 24,
+    "title": "FIU Student Support Services Directory",
+    "type": "Safety & support",
+    "category": "student_support",
+    "blurb": "FIU provides student support services that help students navigate academic challenges, personal difficulties, and campus resources. Students can use the official FIU directory to find the appropriate office, learn about eligibility, and obtain current contact information.",
+    "location": "Check official website",
+    "availability": "Check official website",
+    "icon": "shield",
+    "tint": "peach",
+    "services": [
+      "Student services directory"
+    ],
+    "website": "https://dasa.fiu.edu/student-support/",
+    "phone": "",
+    "keywords": [
+      "student support",
+      "campus resources",
+      "student services",
+      "academic support",
+      "personal assistance",
+      "university offices",
+      "student referrals"
+    ],
+    "audience": [
+      "students"
+    ],
+    "isActive": true,
+    "email": "vpdsa@fiu.edu"
   }
 ]
